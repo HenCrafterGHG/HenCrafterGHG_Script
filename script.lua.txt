@@ -1,0 +1,79 @@
+
+-- AREA 51 // JUPITER INCIDENT
+-- Custom Hacker Terminal
+
+local Players = game:GetService("Players")
+local player = Players.LocalPlayer
+
+local gui = Instance.new("ScreenGui")
+gui.Name = "Area51Terminal"
+gui.ResetOnSpawn = false
+gui.Parent = player:WaitForChild("PlayerGui")
+
+local frame = Instance.new("Frame")
+frame.Size = UDim2.fromOffset(440, 310)
+frame.Position = UDim2.new(0.5, -220, 0.5, -155)
+frame.BackgroundColor3 = Color3.fromRGB(8, 13, 10)
+frame.BorderColor3 = Color3.fromRGB(0, 255, 80)
+frame.Parent = gui
+frame.Active = true
+frame.Draggable = true
+
+local title = Instance.new("TextLabel")
+title.Size = UDim2.new(1, 0, 0, 42)
+title.BackgroundColor3 = Color3.fromRGB(15, 35, 20)
+title.Text = "JUPITER INCIDENT // AREA 51"
+title.TextColor3 = Color3.fromRGB(0, 255, 80)
+title.Font = Enum.Font.Code
+title.TextSize = 19
+title.Parent = frame
+
+local terminal = Instance.new("TextLabel")
+terminal.Position = UDim2.fromOffset(15, 55)
+terminal.Size = UDim2.new(1, -30, 0, 155)
+terminal.BackgroundColor3 = Color3.fromRGB(0, 5, 2)
+terminal.TextColor3 = Color3.fromRGB(0, 255, 80)
+terminal.Font = Enum.Font.Code
+terminal.TextSize = 14
+terminal.TextXAlignment = Enum.TextXAlignment.Left
+terminal.TextYAlignment = Enum.TextYAlignment.Top
+terminal.TextWrapped = true
+terminal.Text = 
+    "[SYSTEM] AREA 51 SECURITY TERMINAL\n\n" ..
+    "> CONNECTION ESTABLISHED\n" ..
+    "> USER: " .. player.Name .. "\n" ..
+    "> LOCATION: AREA 51\n" ..
+    "> ACCESS LEVEL: ADMIN\n" ..
+    "> JUPITER SYSTEM: ONLINE"
+terminal.Parent = frame
+
+local function createButton(name, text, position, callback)
+    local button = Instance.new("TextButton")
+    button.Name = name
+    button.Size = UDim2.fromOffset(190, 38)
+    button.Position = position
+    button.BackgroundColor3 = Color3.fromRGB(15, 35, 20)
+    button.BorderColor3 = Color3.fromRGB(0, 200, 70)
+    button.Text = text
+    button.TextColor3 = Color3.fromRGB(0, 255, 80)
+    button.Font = Enum.Font.Code
+    button.TextSize = 14
+    button.Parent = frame
+    button.MouseButton1Click:Connect(callback)
+    return button
+end
+
+createButton("Status", "SYSTEM STATUS", UDim2.fromOffset(15, 225), function()
+    terminal.Text = "[SYSTEM] STATUS CHECK\n\n> AREA 51 ONLINE\n> SECURITY ACTIVE\n> JUPITER CORE ONLINE"
+end)
+
+createButton("Player", "PLAYER INFO", UDim2.fromOffset(225, 225), function()
+    terminal.Text = "[PLAYER DATA]\n\n> NAME: " .. player.Name ..
+        "\n> USER ID: " .. player.UserId
+end)
+
+createButton("Close", "DISCONNECT", UDim2.fromOffset(15, 270), function()
+    gui:Destroy()
+end)
+
+print("[AREA 51] Terminal loaded.")
